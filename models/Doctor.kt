@@ -26,6 +26,7 @@ data class Doctor(
     fun toJson() = JSONObject(toMap()).toString()
 
     companion object {
+        /* Utility methods for mapping Doctor objects to/from Map/JSON */
         fun fromMap(map: Map<String, Any?>) = Doctor(
             id = map["id"]?.toString().orEmpty(),
             healthFacilityId = map["health_facility_id"]?.toString().orEmpty(),
