@@ -1,8 +1,11 @@
+package services
+
 import android.content.ContentValues
 import android.content.Context
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import models.*
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -21,7 +24,7 @@ data class SyncResult(
  * Local-first, offline-capable database service with ACID transactions, soft delete,
  * and robust synchronization capabilities.
  * 
- * Note: No package is declared to match the models which are in the default package.
+ * Note: This service lives in `services` and depends on the model types in `models`.
  */
 class DatabaseService(context: Context) : SQLiteOpenHelper(context, DATABASE_NAME, null, DATABASE_VERSION) {
 
